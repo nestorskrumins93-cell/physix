@@ -34,7 +34,7 @@
       '<div class="card stat"><span class="n">Lv ' + store.level() + '</span><span class="l">' + s.xp + " XP · 🔥 " + s.streak + " d. sērija</span></div></div>" +
       '<div class="grid cols-2 mt"><div class="card"><h2>📈 XP pēdējās 7 dienās</h2>' + chart + '</div><div class="card glow" id="daily"></div></div>' +
       '<div class="grid cols-2 mt"><div class="card"><h2>🕘 Pēdējās apmeklētās</h2>' + (s.visited.length ? s.visited.map(v => '<p style="margin:.3em 0"><a href="#/' + esc(v.route) + '">' + esc(v.title) + "</a></p>").join("") : '<p class="muted">Vēl nekas nav apmeklēts — sāc ar pirmo tēmu!</p>') + "</div>" +
-      '<div class="card"><h2>🏆 Sasniegumi</h2><div class="chips">' + FZ.achievements.filter(a => s.ach.includes(a.id)).map(a => '<span class="tag good">' + a.icon + " " + esc(a.title) + "</span>").join("") + (s.ach.length ? "" : '<span class="muted">Vēl nav — atver pirmo nodarbību!</span>') + '</div><p class="mt"><a href="#/sasniegumi">Skatīt visus →</a></p></div></div>';
+      '<div class="card"><h2>🏆 Sasniegumi</h2><div class="chips">' + FZ.achievements.filter(a => s.ach.includes(a.id)).map(a => '<span class="tag good">' + a.icon + " " + esc(a.title) + "</span>").join("") + (s.ach.length ? "" : '<span class="muted">Vēl nav — atver pirmo nodarbību!</span>') + '</div><p class="mt"><a href="#/sasniegumi">Skatīt visus</a></p></div></div>';
     const nm = $("#nm", root);
     if (nm) nm.addEventListener("change", () => { s.name = nm.value.trim(); store.save(); FZ.views.dashboard(root); });
     const dc = $("#daily", root);

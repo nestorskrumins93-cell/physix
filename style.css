@@ -16,7 +16,7 @@
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
-  margin:0; font-family:Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  margin:0; font-family:"Chakra Petch", sans-serif; font-variant-numeric:tabular-nums;
   color:var(--text); background:var(--bg); line-height:1.55; min-height:100vh;
 }
 .bg-orbs { position:fixed; inset:0; overflow:hidden; z-index:-1;
@@ -30,11 +30,11 @@ body {
 @keyframes float { 50% { transform:translate(30px,-40px) scale(1.1); } }
 
 a { color:var(--accent); text-decoration:none; }
-h1,h2,h3 { line-height:1.2; margin:0 0 .5em; }
-h1 { font-size:clamp(1.6rem,3vw,2.2rem); }
-h2 { font-size:1.3rem; } h3 { font-size:1.1rem; }
+h1,h2,h3 { line-height:1.15; margin:0 0 .5em; font-weight:700; }
+h1 { font-size:clamp(2.2rem,4.5vw,3.2rem); }
+h2 { font-size:1.7rem; } h3 { font-size:1.25rem; font-weight:600; }
 p { margin:.4em 0 .8em; }
-code, .formula { font-family:ui-monospace, Menlo, Consolas, monospace; }
+code, .formula { font-family:inherit; }
 .formula { display:inline-block; background:rgba(31,72,255,.12); border:1px solid var(--border-strong);
   padding:6px 14px; border-radius:10px; font-size:1.05rem; margin:4px 0; }
 .muted { color:var(--muted); }
@@ -218,7 +218,7 @@ canvas.sim { width:100%; display:block; border-radius:14px; background:rgba(0,0,
 .eqs .eq { margin:0 0 12px; }
 .eqs .eq:last-child { margin-bottom:0; }
 .eqs .eq small { color:var(--muted); display:block; font-size:.78rem; margin-bottom:3px; }
-.eqs .eqnum { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:.95rem; margin-top:5px; overflow-wrap:anywhere; }
+.eqs .eqnum { font-size:.95rem; margin-top:5px; overflow-wrap:anywhere; }
 
 
 /* Kompakts simulāciju izkārtojums: kalkulators un simulācija vienā skatā. */
@@ -257,3 +257,5 @@ canvas.sim { width:100%; display:block; border-radius:14px; background:rgba(0,0,
 /* formulu rāmīši šaurajā simulācijas panelī nedrīkst pārsniegt malu */
 .simcalc-equations .formula { display:block; max-width:100%; font-size:.78rem; padding:4px 7px; overflow-wrap:anywhere; white-space:normal; }
 .simcalc-fields .f:has(select) { grid-column:1 / -1; }
+/* atdalītājs: tieva līnija dot vietā */
+.sep { display:inline-block; width:14px; height:2px; background:var(--accent); vertical-align:middle; margin:0 6px; border-radius:2px; }

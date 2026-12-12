@@ -46,7 +46,7 @@
         FZ.$$("[data-c]", g).forEach(b => b.onclick = () => {
           const ok = b.dataset.c === order[k][1]; if (ok) score++;
           FZ.$$("[data-c]", g).forEach(x => x.disabled = true);
-          FZ.$(".fb", g).innerHTML = (ok ? '<span class="ok">✅ Pareizi!</span>' : '<span class="no">❌ Nē — tas ir: ' + order[k][1] + "</span>") + '<br><button class="btn sm" id="nx" style="margin-top:8px">Tālāk →</button>';
+          FZ.$(".fb", g).innerHTML = (ok ? '<span class="ok">✅ Pareizi!</span>' : '<span class="no">❌ Nē — tas ir: ' + order[k][1] + "</span>") + '<br><button class="btn sm" id="nx" style="margin-top:8px">Tālāk</button>';
           FZ.$("#nx", g).onclick = () => { k++; show(); };
         });
       }
@@ -143,7 +143,7 @@
       function draw() {
         const c = colors(), fl = H - 30, sc = (fl - 40) / HH; ctx.clearRect(0, 0, W, H);
         ctx.strokeStyle = c.border; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, fl); ctx.lineTo(W, fl); ctx.stroke();
-        ctx.fillStyle = c.muted; ctx.font = "12px system-ui"; ctx.textAlign = "left"; ctx.fillText("2 m", 8, fl - HH * sc - 4);
+        ctx.fillStyle = c.muted; ctx.font = "12px \"Chakra Petch\", sans-serif"; ctx.textAlign = "left"; ctx.fillText("2 m", 8, fl - HH * sc - 4);
         const by = sim ? sim.book.y : HH, py = sim ? sim.paper.y : HH, bx = scen === "onbook" ? W * 0.5 : W * 0.35, px = scen === "onbook" ? W * 0.5 : W * 0.65;
         ctx.fillStyle = c.accent; ctx.fillRect(bx - 40, fl - by * sc - 14, 80, 14);
         ctx.fillStyle = c.warn;
@@ -218,7 +218,7 @@
 
   FZ.views.lesson = function (root, rest) {
     const t = FZ.topics.find(x => x.id === (rest && rest[0])), s = store.get();
-    if (!t) { root.innerHTML = '<p>Tēma nav atrasta. <a href="#/temas">← Atpakaļ uz tēmām</a></p>'; return; }
+    if (!t) { root.innerHTML = '<p>Tēma nav atrasta. <a href="#/temas">Atpakaļ uz tēmām</a></p>'; return; }
     let i = rest[1] !== undefined ? parseInt(rest[1], 10) : (s.lastTopic === t.id ? s.lastStep : 0);
     i = Math.min(Math.max(isNaN(i) ? 0 : i, 0), t.steps.length - 1);
     let clean = null;
@@ -230,7 +230,7 @@
       root.innerHTML = '<div class="crumbs"><a href="#/temas">Mācību tēmas</a> › ' + esc(t.title) + "</div><h1>" + t.icon + " " + esc(t.title) + ' <span class="tag">' + esc(t.grade) + "</span></h1>" +
         '<div class="bar"><i style="width:' + Math.round(FZ.topicProgress(t) * 100) + '%"></i></div>' +
         '<div class="steps">' + t.steps.map((x, k) => '<button title="' + esc(x.title) + '" data-k="' + k + '" class="' + (k === i ? "cur" : (s.lessonSeen[t.id][k] ? "seen" : "")) + '">' + (k + 1) + "</button>").join("") + "</div>" +
-        '<div class="card lesson-body" id="lb"></div><div class="lesson-nav"><button class="btn" id="pv"' + (i === 0 ? " disabled" : "") + '>← Atpakaļ</button><span class="muted">' + (i + 1) + " / " + t.steps.length + " · " + esc(t.steps[i].title) + '</span><button class="btn primary" id="nx"' + (i === t.steps.length - 1 ? " disabled" : "") + ">Tālāk →</button></div>";
+        '<div class="card lesson-body" id="lb"></div><div class="lesson-nav"><button class="btn" id="pv"' + (i === 0 ? " disabled" : "") + '>Atpakaļ</button><span class="muted">' + (i + 1) + " / " + t.steps.length + "<i class=\"sep\"></i>" + esc(t.steps[i].title) + '</span><button class="btn primary" id="nx"' + (i === t.steps.length - 1 ? " disabled" : "") + ">Tālāk</button></div>";
       const c = t.steps[i].render(FZ.$("#lb", root)); if (typeof c === "function") clean = c;
       FZ.$(".steps", root).onclick = e => { const b = e.target.closest("[data-k]"); if (b) { i = +b.dataset.k; show(); window.scrollTo(0, 0); } };
       FZ.$("#pv", root).onclick = () => { i--; show(); window.scrollTo(0, 0); };

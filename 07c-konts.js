@@ -85,7 +85,7 @@
       '<label class="f">E-pasts<input type="email" id="ep" autocomplete="email"></label>' +
       '<label class="f">Parole<input type="password" id="pa" autocomplete="current-password"></label>' +
       '<div class="row mt"><button class="btn primary" id="pi">Pieteikties</button><button class="btn" id="re">Reģistrēties</button><button class="btn" id="ai">Aizmirsu paroli</button></div>' +
-      '<div id="zin" class="mt"></div><p class="mt"><a href="#/sakums">Turpināt kā viesis →</a></p></div>';
+      '<div id="zin" class="mt"></div><p class="mt"><a href="#/sakums">Turpināt kā viesis</a></p></div>';
 
     const dati = () => ({ email: $("#ep", root).value.trim(), password: $("#pa", root).value });
     const atpakal = location.origin + location.pathname;

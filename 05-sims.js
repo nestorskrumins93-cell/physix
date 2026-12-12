@@ -9,7 +9,7 @@
   }
   function line(ctx, x1, y1, x2, y2, col, w) { ctx.strokeStyle = col; ctx.lineWidth = w || 1; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
   function dot(ctx, x, y, r, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, PI * 2); ctx.fill(); }
-  function text(ctx, t, x, y, col, size, align) { ctx.fillStyle = col; ctx.font = (size || 12) + "px system-ui, sans-serif"; ctx.textAlign = align || "left"; ctx.fillText(t, x, y); }
+  function text(ctx, t, x, y, col, size, align) { ctx.fillStyle = col; ctx.font = (size || 12) + "px \"Chakra Petch\", sans-serif"; ctx.textAlign = align || "left"; ctx.fillText(t, x, y); }
   function arrow(ctx, x1, y1, x2, y2, col, w) {
     const a = Math.atan2(y2 - y1, x2 - x1); line(ctx, x1, y1, x2, y2, col, w || 3);
     ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x2, y2);
