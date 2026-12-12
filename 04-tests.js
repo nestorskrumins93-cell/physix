@@ -79,7 +79,7 @@
         const right = q.type === "mc" ? q.opts.find(o => o.ok).t : fmt(q.answer) + " " + (q.unit || "");
         fb.innerHTML = '<div class="box">' + (ok ? '<span class="ok">✅ Pareizi!</span> ' : '<span class="no">❌ Nepareizi.</span> Pareizā atbilde: <b>' + esc(right) + "</b>. ") +
           esc(q.explain || "") + (hint ? '<br><span class="muted">💡 ' + esc(hint) + "</span>" : "") + "</div>";
-        FZ.$(".actions", root).innerHTML = '<button class="btn primary" id="nx">' + (i + 1 < qs.length ? "Tālāk →" : "Pabeigt") + "</button>";
+        FZ.$(".actions", root).innerHTML = '<button class="btn primary" id="nx">' + (i + 1 < qs.length ? "Tālāk" : "Pabeigt") + "</button>";
         FZ.$("#nx", root).onclick = () => { i++; answered = false; if (i < qs.length) render(); else fin(); };
         FZ.$("#nx", root).focus();
       }
@@ -152,7 +152,7 @@
         '<div class="card mt"><h2>Ko tu saproti?</h2><table>' + Object.keys(tg).map(t => {
           const p = Math.round(tg[t].ok / tg[t].n * 100);
           return "<tr><td>" + esc(t) + '</td><td><span class="tag ' + (p >= 70 ? "good" : "bad") + '">' + (p >= 70 ? "Saprot" : "Jāatkārto") + "</span></td><td>" + tg[t].ok + " / " + tg[t].n + '</td><td>' +
-            (p < 70 ? (TAG_STEP[t] ? '<a href="#/tema/ko-maca-fizika/' + TAG_STEP[t] + '">Atkārtot teoriju →</a>' : '<a href="#/simulacijas">Atvērt simulācijas →</a>') : "") + "</td></tr>";
+            (p < 70 ? (TAG_STEP[t] ? '<a href="#/tema/ko-maca-fizika/' + TAG_STEP[t] + '">Atkārtot teoriju</a>' : '<a href="#/simulacijas">Atvērt simulācijas</a>') : "") + "</td></tr>";
         }).join("") + "</table></div>" +
         '<div class="card mt"><h2>Kļūdu pārskats</h2>' + (res.filter(r => !r.ok).length ? res.filter(r => !r.ok).map(r => '<p><b>' + esc(r.q.q) + '</b><br><span class="muted">' + esc(r.q.explain || "") + "</span></p>").join("") : "<p>Kļūdu nav! 🎉</p>") + "</div>" +
         '<div class="row mt"><button class="btn primary" id="again">Jauns tests</button></div>';

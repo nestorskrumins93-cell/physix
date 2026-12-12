@@ -93,12 +93,12 @@
       /* virzulis (kustīgā siena) un kāts */
       ctx.strokeStyle = st.zibsnis > 0 ? c.warn : c.accent2; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x0 + platums, y0 - 4); ctx.lineTo(x0 + platums, y0 + augstums + 4); ctx.stroke();
       ctx.strokeStyle = c.muted; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0 + platums + 4, y0 + augstums / 2); ctx.lineTo(x0 + platums + 36, y0 + augstums / 2); ctx.stroke();
-      ctx.fillStyle = c.muted; ctx.font = "11px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.fillText("virzulis", x0 + platums + 8, y0 + augstums / 2 - 8);
+      ctx.fillStyle = c.muted; ctx.font = "11px \"Chakra Petch\", sans-serif"; ctx.textAlign = "left"; ctx.fillText("virzulis", x0 + platums + 8, y0 + augstums / 2 - 8);
       /* molekulas */
       ctx.fillStyle = c.accent;
       for (const d of st.dalinas) { ctx.beginPath(); ctx.arc(x0 + d.x * sx, y0 + d.y * sy, 3.4, 0, Math.PI * 2); ctx.fill(); }
-      ctx.fillStyle = c.text; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left";
-      ctx.fillText("T = " + sk(p.T) + " K  (" + sk(p.T - 273) + " °C)   ·   V = " + sk(p.V) + " L   ·   " + GAZES[p.veids].nosaukums, x0, H - 28);
+      ctx.fillStyle = c.text; ctx.font = "12px \"Chakra Petch\", sans-serif"; ctx.textAlign = "left";
+      ctx.fillText("T = " + sk(p.T) + " K  (" + sk(p.T - 273) + " °C)   |   V = " + sk(p.V) + " L   |   " + GAZES[p.veids].nosaukums, x0, H - 28);
       ctx.fillStyle = c.muted; ctx.fillText("Attēlotas " + st.dalinas.length + " daļiņas (simbolisks skaits, ν = " + sk(p.nu) + " mol)", x0, H - 10);
     },
     read(p) {
@@ -138,14 +138,14 @@
         if (r.bad) { FZ.toast("Ieraksti tikai skaitli (piem., 12,5)"); return; }
         mekejumi++;
         if (r.ok) {
-          atbilde.innerHTML = '<div class="card glow"><span class="ok">✅ Pareizi!</span> ' + esc(sk(uzd.answer)) + " " + esc(uzd.unit) + '<ol class="muted" style="margin:8px 0 0 18px">' + uzd.risinajums.map(x => "<li>" + esc(x) + "</li>").join("") + '</ol><button class="btn sm uzd-nakamais" style="margin-top:10px">Nākamais uzdevums →</button></div>';
+          atbilde.innerHTML = '<div class="card glow"><span class="ok">✅ Pareizi!</span> ' + esc(sk(uzd.answer)) + " " + esc(uzd.unit) + '<ol class="muted" style="margin:8px 0 0 18px">' + uzd.risinajums.map(x => "<li>" + esc(x) + "</li>").join("") + '</ol><button class="btn sm uzd-nakamais" style="margin-top:10px">Nākamais uzdevums</button></div>';
           if (karogs) store.flag(karogs, 5, "gāzes uzdevums");
           FZ.$(".uzd-nakamais", konteiners).onclick = jauns;
         } else {
           atbilde.innerHTML = '<span class="no">❌ Vēl nē.</span> <span class="muted">' + esc(FZ.tasks.hint({ answer: uzd.answer }, r.x)) + "</span>" +
             (mekejumi >= 2 ? '<div class="mt"><button class="btn sm uzd-risinajums">Parādīt risinājumu</button></div>' : "");
           const b = FZ.$(".uzd-risinajums", konteiners);
-          if (b) b.onclick = () => { atbilde.innerHTML = '<div class="card"><b>Risinājums:</b><ol class="muted" style="margin:6px 0 0 18px">' + uzd.risinajums.map(x => "<li>" + esc(x) + "</li>").join("") + "</ol>Atbilde: <b>" + esc(sk(uzd.answer)) + " " + esc(uzd.unit) + '</b><br><button class="btn sm uzd-nakamais" style="margin-top:10px">Nākamais uzdevums →</button></div>'; FZ.$(".uzd-nakamais", konteiners).onclick = jauns; };
+          if (b) b.onclick = () => { atbilde.innerHTML = '<div class="card"><b>Risinājums:</b><ol class="muted" style="margin:6px 0 0 18px">' + uzd.risinajums.map(x => "<li>" + esc(x) + "</li>").join("") + "</ol>Atbilde: <b>" + esc(sk(uzd.answer)) + " " + esc(uzd.unit) + '</b><br><button class="btn sm uzd-nakamais" style="margin-top:10px">Nākamais uzdevums</button></div>'; FZ.$(".uzd-nakamais", konteiners).onclick = jauns; };
         }
       };
       FZ.$(".uzd-parbaudit", konteiners).onclick = parbaudit;

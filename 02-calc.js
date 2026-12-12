@@ -150,7 +150,7 @@
     function draw() {
       const f = formulas.find(x => x.id === fid);
       calc.innerHTML = "<h2>" + esc(f.name) + '</h2><div class="formula">' + esc(f.eq[unk]) + '</div><p class="muted" style="margin-top:12px">Ko aprēķināt?</p><div class="chips" id="unk">' +
-        Object.keys(f.vars).map(k => '<button class="chip ' + (k === unk ? "on" : "") + '" data-k="' + k + '">' + esc(f.vars[k].sym) + " · " + esc(f.vars[k].name) + "</button>").join("") + '</div><div id="ins" style="margin-top:14px"></div>' +
+        Object.keys(f.vars).map(k => '<button class="chip ' + (k === unk ? "on" : "") + '" data-k="' + k + '">' + "<b>" + esc(f.vars[k].sym) + "</b> " + esc(f.vars[k].name) + "</button>").join("") + '</div><div id="ins" style="margin-top:14px"></div>' +
         '<label class="f">Atbildi parādīt vienībās: <select id="outu">' + Object.keys(Q[f.vars[unk].q].units).map(u => "<option>" + esc(u) + "</option>").join("") + '</select></label><button class="btn primary" id="go">Aprēķināt</button>';
       FZ.$("#ins", calc).innerHTML = Object.keys(f.vars).filter(k => k !== unk).map(k => {
         const v = f.vars[k];
