@@ -241,8 +241,8 @@
     const calcFields = FZ.$("#simcalc-fields", calcBox), calcResult = FZ.$("#simcalc-result", calcBox);
     calcFields.innerHTML = sim.params.map(q => q.type === "select"
       ? '<label class="f">' + esc(q.label) + '<select data-cp="' + q.id + '">' + q.options.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === q.value ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") + "</select></label>"
-      : '<label class="f">' + esc(q.label) + ' (' + esc(q.unit || "bez mērvienības") + ')<input type="number" data-cp="' + q.id + '" min="' + q.min + '" max="' + q.max + '" step="' + q.step + '" value="' + q.value + '"></label>').join("") +
-      (sim.bezLaika ? "" : '<label class="f">Laiks t (s)<input type="number" data-cp="calcTime" min="0" max="60" step="0.1" value="1"></label>');
+      : '<label class="f">' + esc(q.label) + ' (' + esc(q.unit || "bez mērvienības") + ')<input type="number" data-cp="' + q.id + '" min="' + q.min + '" step="' + q.step + '" value="' + q.value + '"></label>').join("") +
+      (sim.bezLaika ? "" : '<label class="f">Laiks t (s)<input type="number" data-cp="calcTime" min="0" step="0.1" value="1"></label>');
 
     let st = sim.reset(p), running = true, elapsed = 0, calcError = false, lastRender = 0, last = performance.now(), raf, W = 600;
     const H = 250;
@@ -302,9 +302,9 @@
         if (q.type === "select") next[q.id] = field.value;
         else {
           const value = FZ.parseNum(field.value);
-          if (!isFinite(value) || value < q.min || value > q.max) {
+          if (!isFinite(value) || value < q.min) {
             calcError = true;
-            calcResult.innerHTML = '<p class="no">„' + esc(q.label) + '” jābūt robežās no ' + q.min + ' līdz ' + q.max + '.</p>'; calcResult._h = null;
+            calcResult.innerHTML = '<p class="no">„' + esc(q.label) + '” jābūt vismaz ' + q.min + '.</p>'; calcResult._h = null;
             return;
           }
           next[q.id] = value;
@@ -312,9 +312,9 @@
       }
       const timeField = FZ.$('[data-cp="calcTime"]', calcBox);
       const timeValue = timeField ? FZ.parseNum(timeField.value) : 0;
-      if (timeField && (!isFinite(timeValue) || timeValue < 0 || timeValue > 60)) {
+      if (timeField && (!isFinite(timeValue) || timeValue < 0)) {
         calcError = true;
-        calcResult.innerHTML = '<p class="no">Laikam jābūt no 0 līdz 60 sekundēm.</p>'; calcResult._h = null;
+        calcResult.innerHTML = '<p class="no">Laiks nevar būt negatīvs.</p>'; calcResult._h = null;
         return;
       }
       calcError = false;
