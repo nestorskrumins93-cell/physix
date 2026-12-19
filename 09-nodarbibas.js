@@ -1,56 +1,60 @@
-/* ===== 09 fizikas nodarbības: astoņas tēmas no nodarbiba-*.js failiem ===== */
-/* Ielādē PĒC nodarbiba-*.js failiem un PIRMS 08-app.js. Katra nodarbības daļa ir viens solis. */
+/* ===== 09 nodarbības: 14 skolo.lv tēmas no temas-10.js un temas-11.js ===== */
+/* Ielādē PĒC temas-*.js un 07b-gaze.js, PIRMS 08-app.js. Viena tēmas daļa = viens solis. */
 (function () {
   if (typeof FZ === "undefined") { console.error("09: objekts FZ nav ielādēts — pārbaudi skriptu secību"); return; }
   const { esc } = FZ;
+  const saraksts = (rindas, cls) => '<div class="' + cls + '">' + rindas.map(x => '<div class="st">' + esc(x) + "</div>").join("") + "</div>";
 
-  const TEMAS = [
-    { dati: KINEMATIKA, id: "kinematika", icon: "🚀", grade: "Kinemātika", desc: "Ātrums, paātrinājums un brīvā krišana." },
-    { dati: NEWTONS, id: "newtons", icon: "🍎", grade: "Spēki un Ņūtona likumi", desc: "Inerce, F = m·a, darbība un pretdarbība." },
-    { dati: DARBS, id: "darbs", icon: "⚙️", grade: "Darbs, enerģija un jauda", desc: "Mehāniskais darbs, kinētiskā un potenciālā enerģija, jauda." },
-    { dati: SILTUMS, id: "siltums", icon: "🔥", grade: "Siltumfizika", desc: "Temperatūra, siltuma daudzums, agregātstāvokļi un termodinamika." },
-    { dati: ELEKTRIBA, id: "elektriba", icon: "⚡", grade: "Elektrība", desc: "Strāva, spriegums, Oma likums, virknes un paralēlais slēgums." },
-    { dati: VILNI, id: "vilni", icon: "🌊", grade: "Svārstības un viļņi", desc: "Svārstības, mehāniskie viļņi un skaņa." },
-    { dati: OPTIKA, id: "optika", icon: "🔍", grade: "Optika", desc: "Atstarošanās, laušana un lēcas." },
-    { dati: MAGNETISMS, id: "magnetisms", icon: "🧲", grade: "Elektrība un magnētisms", desc: "Magnētiskais lauks, spēki laukā un elektromagnētiskā indukcija." },
-  ];
-
-  /* viena nodarbības daļa -> HTML: slaidi, uzdevums ar atbildi un testa jautājumi */
+  /* viena daļa -> HTML. Pareizā testa atbilde datos ir pirmā, rādot sajaucam. */
   function dalaHtml(d) {
-    const slaidi = d.slaidi.map(s => '<div class="card"><h3>' + esc(s.virsraksts) + "</h3>" + s.teksts.map(t => "<p>" + esc(t) + "</p>").join("") + "</div>").join("");
-    const testi = d.tests.map((q, i) =>
-      "<h3>" + (i + 1) + ". " + esc(q.j) + "</h3>" +
-      '<div class="opts">' + q.variants.map((v, k) => '<button class="opt" data-pareizi="' + (k === q.pareizs) + '">' + esc(v) + "</button>").join("") + "</div>").join("");
-    return "<h2>" + esc(d.nosaukums) + "</h2>" + slaidi +
-      '<div class="card"><h3>Uzdevums</h3><p>' + esc(d.uzdevums.teksts) + "</p>" +
-      '<button class="btn" data-atbilde>Rādīt atbildi</button><p class="muted" hidden>' + esc(d.uzdevums.atbilde) + "</p></div>" +
-      '<div class="card"><h2>Pārbaudi sevi</h2>' + testi + "</div>";
+    const [pTeksts, ...pSoli] = d.piemers, [dMerkis, ...dSoli] = d.darbs || [];
+    return "<h2>" + esc(d.nosaukums) + "</h2>" +
+      d.teorija.map(([v, ...r]) => '<div class="card"><h3>📖 ' + esc(v) + "</h3>" + r.map(t => "<p>" + esc(t) + "</p>").join("") + "</div>").join("") +
+      '<div class="card"><h3>✏️ Piemērs</h3><p><b>' + esc(pTeksts) + "</b></p>" + saraksts(pSoli, "timeline") + "</div>" +
+      (d.sim ? '<div class="card"><h3>🧪 Simulācija</h3><div data-sim="' + esc(d.sim) + '"></div></div>' : "") +
+      (d.darbs ? '<div class="card"><h3>🔬 Laboratorijas darbs</h3><p><b>Mērķis:</b> ' + esc(dMerkis) + "</p>" + saraksts(dSoli, "timeline") + "</div>" : "") +
+      '<div class="card"><h3>📝 Uzdevums</h3><p>' + esc(d.uzdevums[0]) + '</p><button class="btn" data-atbilde>Rādīt atbildi</button><p class="muted" hidden>' + esc(d.uzdevums[1]) + "</p></div>" +
+      '<div class="card"><h3>✅ Pārbaudi sevi</h3>' + d.tests.map(([j, ...v], i) =>
+        "<p><b>" + (i + 1) + ". " + esc(j) + '</b></p><div class="opts">' +
+        FZ.shuffle(v.map((t, k) => '<button class="opt" data-pareizi="' + (k === 0) + '">' + esc(t) + "</button>")).join("") + "</div>").join("") + "</div>";
   }
 
-  /* klikšķi: rāda atbildi vai atzīmē testa variantu (katru jautājumu var atbildēt vienu reizi) */
-  function piesaistit(r) {
+  /* klikšķi: atbilde, testa varianti, tēmas pabeigšana */
+  function piesaistit(r, tema) {
     r.onclick = e => {
       const b = e.target.closest("button");
       if (!b || !r.contains(b)) return;
       if (b.hasAttribute("data-atbilde")) { b.nextElementSibling.hidden = false; b.hidden = true; return; }
-      if (!b.classList.contains("opt")) return;
+      if (b.id === "beigt") { FZ.store.get().completed.push(tema.id); FZ.store.save(); FZ.store.addXP(50, "tēma pabeigta"); b.outerHTML = '<span class="tag good">✔ Tēma pabeigta</span>'; return; }
       const rinda = b.parentElement;
-      if (rinda.dataset.atbildets) return;
+      if (!b.classList.contains("opt") || rinda.dataset.atbildets) return;
       rinda.dataset.atbildets = "1";
       rinda.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.pareizi === "true") x.classList.add("right"); });
-      if (b.dataset.pareizi !== "true") b.classList.add("wrong");
+      const ok = b.dataset.pareizi === "true";
+      if (!ok) b.classList.add("wrong");
+      FZ.store.recordTag(tema.id, ok);
+      if (ok) { FZ.store.get().solved++; FZ.store.addXP(2, "pareiza atbilde"); }
     };
   }
 
-  /* tēmas kļūst par mācību tēmām: viena nodarbības daļa = viens solis */
-  TEMAS.forEach((m, i) => {
-    FZ.topics.push({
-      id: m.id, no: 3 + i, icon: m.icon, title: m.dati.nosaukums, grade: m.grade, desc: m.desc,
-      steps: m.dati.dalas.map(d => ({ title: d.nosaukums, render: r => { r.innerHTML = dalaHtml(d); piesaistit(r); } })),
-    });
-  });
+  function attelot(r, tema, d, pedeja) {
+    r.innerHTML = dalaHtml(d) + (pedeja ? '<div class="row mt">' + (FZ.store.get().completed.includes(tema.id) ? '<span class="tag good">✔ Tēma pabeigta</span>' : '<button class="btn primary" id="beigt">✅ Pabeigt tēmu</button>') + "</div>" : "");
+    piesaistit(r, tema);
+    const vieta = r.querySelector("[data-sim]"), sim = vieta && (FZ.sims || []).find(s => s.id === vieta.dataset.sim);
+    return sim ? FZ.mountSim(sim, vieta) : undefined;
+  }
 
-  /* šīs tēmas tagad ir pieejamas, tāpēc tās vairs nerādām sarakstā "Drīzumā" */
-  const PIEEJAMAS = ["Mehānika", "Kinemātika", "Dinamika", "Spēki un Ņūtona likumi", "Darbs, enerģija un jauda", "Siltumfizika", "Elektrība un magnētisms", "Optika", "Svārstības un viļņi"];
-  if (FZ.comingSoon) FZ.comingSoon = FZ.comingSoon.filter(x => !PIEEJAMAS.includes(x));
+  [...TEMAS_10.map(t => ({ ...t, klase: "10. klase" })), ...TEMAS_11.map(t => ({ ...t, klase: "11. klase" }))].forEach(t =>
+    FZ.topics.push({
+      id: t.id, no: t.no, icon: t.icon, title: t.nosaukums, grade: t.klase, klase: t.klase, desc: t.apraksts,
+      steps: t.dalas.map((d, i) => ({ title: d.nosaukums, render: r => attelot(r, t, d, i === t.dalas.length - 1) })),
+    }));
+
+  /* ievads un gāzes nodarbība iekļaujas klašu grupās */
+  FZ.topics.forEach(t => {
+    if (t.id === "ko-maca-fizika") t.klase = "Ievads";
+    if (t.id === "ideala-gaze") Object.assign(t, { klase: "11. klase", no: "8.1", grade: "11. klase · papildu" });
+  });
+  FZ.topics.sort((a, b) => (a.klase === "Ievads" ? -1 : b.klase === "Ievads" ? 1 : parseFloat(a.no) - parseFloat(b.no)));
+  FZ.comingSoon = [];
 })();

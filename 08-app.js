@@ -56,9 +56,11 @@
   /* ---------- Tēmas ---------- */
   FZ.views.topics = function (root) {
     store.visit({ route: "temas", title: "Mācību tēmas" });
-    root.innerHTML = '<div class="page-head"><h1>📚 Mācību tēmas</h1><p>Katrai tēmai ir teorija, formulas, piemēri, interaktīvi uzdevumi un pašpārbaude.</p></div><div class="grid auto">' +
-      FZ.topics.map(t => { const p = Math.round(FZ.topicProgress(t) * 100); return '<a class="card link glow" href="#/tema/' + t.id + '"><div class="icon-lg">' + t.icon + '</div><span class="tag">' + esc(t.grade) + "</span><h2>" + t.no + ". " + esc(t.title) + '</h2><p class="muted">' + esc(t.desc) + '</p><div class="bar"><i style="width:' + p + '%"></i></div><small class="muted">' + p + "% apgūts" + (s.completed.includes(t.id) ? " · ✔ pabeigta" : "") + "</small></a>"; }).join("") + "</div>" +
-      '<h2 class="mt2">Drīzumā</h2><div class="chips">' + FZ.comingSoon.map(x => '<span class="chip" style="cursor:default;opacity:.55">🔒 ' + esc(x) + "</span>").join("") + "</div>";
+    const karte = t => { const p = Math.round(FZ.topicProgress(t) * 100); return '<a class="card link glow" href="#/tema/' + t.id + '"><div class="icon-lg">' + t.icon + '</div><span class="tag">' + esc(t.grade) + "</span><h2>" + t.no + ". " + esc(t.title) + '</h2><p class="muted">' + esc(t.desc) + '</p><div class="bar"><i style="width:' + p + '%"></i></div><small class="muted">' + p + "% apgūts" + (s.completed.includes(t.id) ? " · ✔ pabeigta" : "") + "</small></a>"; };
+    const klases = [...new Set(FZ.topics.map(t => t.klase || "Citas"))];
+    root.innerHTML = '<div class="page-head"><h1>📚 Mācību tēmas</h1><p>Katrai tēmai ir teorija, piemēri, uzdevumi, laboratorijas darbi, simulācijas un pašpārbaude.</p></div>' +
+      klases.map(k => '<h2 class="mt2">' + esc(k) + '</h2><div class="grid auto">' + FZ.topics.filter(t => (t.klase || "Citas") === k).map(karte).join("") + "</div>").join("") +
+      (FZ.comingSoon.length ? '<h2 class="mt2">Drīzumā</h2><div class="chips">' + FZ.comingSoon.map(x => '<span class="chip" style="cursor:default;opacity:.55">🔒 ' + esc(x) + "</span>").join("") + "</div>" : "");
   };
 
   /* ---------- Sasniegumi ---------- */
